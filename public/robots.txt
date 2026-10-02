@@ -1,0 +1,12 @@
+# Robots.txt for Infinotel Private Limited (India & Nepal)
+# Allow all search engine crawlers to index solution architectures and engineering insights
+
+User-agent: *
+Allow: /
+Allow: /solutions/
+Allow: /insights/
+
+# Host and Sitemap locations
+Host: https://infinotel.com
+Sitemap: https://infinotel.com/sitemap.xml
+Sitemap: https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/sitemap.xml

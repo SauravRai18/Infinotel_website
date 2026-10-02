@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- ========================================== -->
+  <!-- Canonical Production URLs (infinotel.com)  -->
+  <!-- ========================================== -->
+
+  <!-- Home Showcase -->
+  <url>
+    <loc>https://infinotel.com/</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Solutions: Restaurant POS & Kitchen Mesh (Nepal & India) -->
+  <url>
+    <loc>https://infinotel.com/solutions/restaurant-pos</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Solutions: Conversational Voice AI & Phone Bots -->
+  <url>
+    <loc>https://infinotel.com/solutions/voice-ai</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Solutions: Enterprise ERP & Multi-Branch Dual Currency Ledger -->
+  <url>
+    <loc>https://infinotel.com/solutions/enterprise-erp</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Solutions: Inventory Intelligence & Recipe Auto-Depletion -->
+  <url>
+    <loc>https://infinotel.com/solutions/inventory-management</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Solutions: Business Automation & Event Mesh -->
+  <url>
+    <loc>https://infinotel.com/solutions/business-automation</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Solutions: Custom Web & Mobile Apps (Offline PWA) -->
+  <url>
+    <loc>https://infinotel.com/solutions/web-mobile-apps</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Insights Editorial Hub -->
+  <url>
+    <loc>https://infinotel.com/insights</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Insights: How to Choose a Restaurant POS in Nepal (eSewa & Khalti) -->
+  <url>
+    <loc>https://infinotel.com/insights/how-to-choose-a-restaurant-pos-in-nepal</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Insights: POS vs Manual Billing -->
+  <url>
+    <loc>https://infinotel.com/insights/pos-vs-manual-billing-what-small-restaurants-lose</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Insights: What a Voice AI Bot Can and Can't Do -->
+  <url>
+    <loc>https://infinotel.com/insights/what-a-voice-ai-bot-can-and-cant-do-for-a-business</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Insights: Voice Bots for Call Centers (Agent Assist) -->
+  <url>
+    <loc>https://infinotel.com/insights/voice-bots-for-call-centers-how-agent-assist-works</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Insights: Why Disconnected Software Costs Growing Businesses Money -->
+  <url>
+    <loc>https://infinotel.com/insights/why-disconnected-software-costs-growing-businesses-money</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Insights: Inventory Management Basics for Restaurants and Retail -->
+  <url>
+    <loc>https://infinotel.com/insights/inventory-management-basics-for-restaurants-and-retail</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ========================================================================= -->
+  <!-- Development & Preview Deployment URLs (Direct Domain Validation)         -->
+  <!-- ========================================================================= -->
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/solutions/restaurant-pos</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/solutions/voice-ai</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/solutions/enterprise-erp</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/solutions/inventory-management</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/solutions/business-automation</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/solutions/web-mobile-apps</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights/how-to-choose-a-restaurant-pos-in-nepal</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights/pos-vs-manual-billing-what-small-restaurants-lose</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights/what-a-voice-ai-bot-can-and-cant-do-for-a-business</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights/voice-bots-for-call-centers-how-agent-assist-works</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights/why-disconnected-software-costs-growing-businesses-money</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ais-dev-vzalwked2ewmzkqqh73suj-29210622147.asia-southeast1.run.app/insights/inventory-management-basics-for-restaurants-and-retail</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

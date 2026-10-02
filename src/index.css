@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090B10;
+    color: #F8FAFC;
+    letter-spacing: -0.01em;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #090B10;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2536;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2E3852;
+}
+
+/* Glass & Glow utilities */
+.bg-deep-graphite {
+  background-color: #090B10;
+}
+.bg-surface-elevated {
+  background-color: #0F131D;
+}
+.border-subtle {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.border-subtle-glow {
+  border-color: rgba(14, 165, 233, 0.3);
+  box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.12);
+}
+
+/* Background grid effect */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+/* Tabular figures rule */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle enterprise sheen */
+.enterprise-card {
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, rgba(11, 15, 25, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+}
+
+.enterprise-card:hover {
+  border-color: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.03); }
+}
+
+.animate-pulse-slow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* =========================================================================
+   CLEAN LIGHT MODE ADAPTATION (High-Ambient-Light Readability)
+   Ensuring Cyan / Bright Blue brand accents remain 100% consistent and vivid
+   ========================================================================= */
+
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* Background surfaces in Clean Light */
+html.light .bg-\[\#070C1E\],
+html.light .bg-\[\#090B10\],
+html.light .bg-\[\#0A1128\],
+html.light .bg-deep-graphite {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+html.light header.bg-\[\#070C1E\]\/95,
+html.light header.bg-\[\#070C1E\]\/92,
+html.light header.bg-\[\#070C1E\]\/98,
+html.light .bg-\[\#070C1E\]\/98,
+html.light .bg-\[\#070C1E\]\/95,
+html.light .bg-\[\#0A1128\]\/98 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40,
+html.light .bg-\[\#0F131D\],
+html.light .bg-surface-elevated {
+  background-color: #FFFFFF !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .bg-slate-950,
+html.light .bg-black\/40,
+html.light .bg-black\/50,
+html.light .bg-black\/60 {
+  background-color: #F1F5F9 !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+}
+
+/* Typography contrast for light mode */
+html.light .text-slate-100,
+html.light .text-white {
+  color: #0F172A !important;
+}
+
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #64748B !important;
+}
+
+/* High-contrast brand accents in light mode:
+   Vivid, electric Cyan and Bright Blue remain identical and prominent */
+html.light .text-cyan-400,
+html.light .text-cyan-300 {
+  color: #0284C7 !important;
+}
+
+html.light .text-cyan-500 {
+  color: #0369A1 !important;
+}
+
+html.light .text-emerald-400 {
+  color: #059669 !important;
+}
+
+/* Light mode borders */
+html.light .border-white\/10,
+html.light .border-white\/5,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/\[0\.08\] {
+  border-color: rgba(203, 213, 225, 0.8) !important;
+}
+
+html.light .border-cyan-500\/30,
+html.light .border-cyan-500\/20,
+html.light .border-cyan-500\/35,
+html.light .border-cyan-500\/40 {
+  border-color: rgba(14, 165, 233, 0.5) !important;
+}
+
+/* Gradients retain electric brand punch */
+html.light .bg-gradient-to-r.from-\[\#1A73F5\].to-\[\#0AA8F0\],
+html.light button.bg-gradient-to-r.from-\[\#1A73F5\].to-\[\#0AA8F0\] {
+  background-image: linear-gradient(to right, #1A73F5, #0AA8F0) !important;
+  color: #FFFFFF !important;
+}
+
+html.light button.bg-gradient-to-r.from-\[\#1A73F5\].to-\[\#0AA8F0\] * {
+  color: #FFFFFF !important;
+}
+
+/* Scrollbars in light mode */
+html.light ::-webkit-scrollbar-track {
+  background: #F8FAFC !important;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8 !important;
+}
+
+/* Enterprise card sheen in light mode */
+html.light .enterprise-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Grids in light mode */
+html.light .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px) !important;
+}
+
+html.light .bg-dot-pattern {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px) !important;
+}

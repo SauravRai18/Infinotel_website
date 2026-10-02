@@ -1,0 +1,31 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="favicon_grad" x1="8" y1="12" x2="56" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stopColor="#06B6D4" />
+      <stop offset="0.5" stopColor="#3B82F6" />
+      <stop offset="1" stopColor="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="favicon_bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stopColor="#0F172A" />
+      <stop offset="1" stopColor="#020617" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Background Plate with Rounded Edge -->
+  <rect width="64" height="64" rx="14" fill="url(#favicon_bg)" />
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" stroke="#334155" stroke-opacity="0.4" />
+
+  <!-- Infinity Ribbon Mark -->
+  <g transform="translate(6, 6)">
+    <path 
+      d="M 26 26 C 30.5 19.5 35 15.5 40 15.5 C 46 15.5 50.5 20 50.5 26 C 50.5 32 46 36.5 40 36.5 C 35 36.5 30.5 32.5 26 26 C 21.5 19.5 17 15.5 12 15.5 C 6 15.5 1.5 20 1.5 26 C 1.5 32 6 36.5 12 36.5 C 17 36.5 21.5 32.5 26 26 Z" 
+      stroke="url(#favicon_grad)" 
+      strokeWidth="4.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+    <circle cx="40" cy="15.5" r="2.8" fill="#22D3EE" />
+    <circle cx="26" cy="26" r="2.5" fill="#FFFFFF" />
+    <circle cx="12" cy="36.5" r="2.8" fill="#8B5CF6" />
+  </g>
+</svg>

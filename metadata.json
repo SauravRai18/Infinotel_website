@@ -1,0 +1,6 @@
+{
+  "name": "INFINOTEL — Technology Ecosystem",
+  "description": "The unified technology ecosystem by Infinotel Private Limited running modern businesses across India, Nepal, and beyond. Restaurant OS, Enterprise ERP, Voice AI, Predictive Intelligence, and Custom Digital Infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

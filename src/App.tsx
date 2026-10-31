@@ -29,6 +29,7 @@ import { getSolutionBySlug } from './data/solutionsData';
 
 import { INITIAL_TABLES, INITIAL_INVENTORY, INITIAL_NOTIFICATIONS } from './data/mockData';
 import { PosTable, InventoryItem, LiveNotification } from './types';
+import { siteWideFaqs } from './data/faqData';
 
 type RouteState = 
   | { view: 'home' }
@@ -59,16 +60,27 @@ const pageTransitionVariants: Variants = {
   },
 };
 
+const staggerContainerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.05,
+    },
+  },
+};
+
 const sectionFadeUpVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 36,
+    y: 30,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.75,
+      duration: 0.7,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   },
@@ -193,24 +205,7 @@ export default function App() {
       'custom software development India',
       'ERP software India'
     ],
-    faq: [
-      {
-        question: 'Does the Infinotel Restaurant POS support eSewa and Khalti in Nepal?',
-        answer: 'Yes, Infinotel Restaurant POS comes with native integrated payment rails for eSewa, Khalti, Fonepay dynamic QR, as well as Indian UPI and international credit cards.'
-      },
-      {
-        question: 'Can Infinotel software run completely offline when internet drops?',
-        answer: 'Yes, our local-first offline mesh engine allows staff to punch KOTs, print bills, and process orders without internet. All data queues locally and syncs to cloud once connectivity resumes.'
-      },
-      {
-        question: 'How do Voice AI call agents handle multilingual customers?',
-        answer: 'Our acoustic voice models support low-latency conversational speech in Nepali, Hindi, and Indian English with custom domain vocabulary for table reservations and order inquiry.'
-      },
-      {
-        question: 'Can existing inventory and accounting software connect with Infinotel?',
-        answer: 'Infinotel provides REST and webhook event pipelines to connect with existing ERPs, Tally, or custom ledgers with dual VAT (Nepal IRD) and GST (India) compliance.'
-      }
-    ]
+    faq: siteWideFaqs
   });
 
   // Handle table updates from POS demo
@@ -271,11 +266,14 @@ export default function App() {
     }
   };
 
-  const handleNavigateToInsights = () => {
+  const [insightsTab, setInsightsTab] = useState<'all' | 'blog' | 'case-studies' | 'webinars'>('all');
+
+  const handleNavigateToInsights = (tab: 'all' | 'blog' | 'case-studies' | 'webinars' = 'all') => {
+    setInsightsTab(tab);
     setRoute({ view: 'insights' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (window.history.pushState) {
-      window.history.pushState({}, '', '/insights');
+      window.history.pushState({}, '', tab === 'all' ? '/insights' : `/insights#${tab}`);
     }
   };
 
@@ -321,11 +319,12 @@ export default function App() {
         <StartupLoader onComplete={() => setStartupLoading(false)} />
       )}
 
-      {/* Global Header with enlarged Logo, Services Dropdown, Search and Insights */}
+      {/* Global Header with Products & Solutions, Resources, Search and Demos */}
       <Header 
         onSelectDemo={handleSelectDemo}
         onOpenInsights={handleNavigateToInsights}
         onOpenSolution={handleOpenSolution}
+        onOpenArticle={handleSelectArticle}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
       />
 
@@ -340,154 +339,270 @@ export default function App() {
           className="flex-1 flex flex-col w-full min-w-0"
         >
           {route.view === 'solution' && currentSolution ? (
-            <SolutionPage
-              solution={currentSolution}
-              onBackToHome={handleNavigateHome}
-              onOpenLiveDemo={handleSelectDemo}
-              onOpenBlogArticle={handleSelectArticle}
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full flex-1"
+            >
+              <SolutionPage
+                solution={currentSolution}
+                onBackToHome={handleNavigateHome}
+                onOpenLiveDemo={handleSelectDemo}
+                onOpenBlogArticle={handleSelectArticle}
+              />
+            </motion.div>
           ) : route.view === 'insights' ? (
-            <InsightsListing 
-              onSelectArticle={handleSelectArticle}
-              onBackToHome={() => handleNavigateHome()}
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full flex-1"
+            >
+              <InsightsListing 
+                initialTab={insightsTab}
+                onSelectArticle={handleSelectArticle}
+                onBackToHome={() => handleNavigateHome()}
+              />
+            </motion.div>
           ) : route.view === 'article' && currentArticle ? (
-            <ArticlePage 
-              article={currentArticle}
-              onBackToInsights={handleNavigateToInsights}
-              onNavigateHome={handleNavigateHome}
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full flex-1"
+            >
+              <ArticlePage 
+                article={currentArticle}
+                onBackToInsights={handleNavigateToInsights}
+                onNavigateHome={handleNavigateHome}
+              />
+            </motion.div>
           ) : (
             /* Home Showcase View */
             <main className="flex-1">
-              {/* 1. Home Hero (Immediate entrance) */}
               <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                <DigitalUniverseHero
-                  onSeeDemos={scrollToDemos}
-                  onTalkToUs={scrollToContact}
-                />
-              </motion.div>
-
-              <SectionDivider glowColor="cyan" />
-
-              {/* 2. What We Build */}
-              <motion.div
-                variants={sectionFadeUpVariants}
+                variants={staggerContainerVariants}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
+                viewport={{ once: true, margin: '-60px' }}
+                className="flex-1 flex flex-col w-full min-w-0"
               >
-                <ServicesWhatWeBuild
-                  onSelectDemo={handleSelectDemo}
-                />
-              </motion.div>
+                {/* 1. Home Hero */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <DigitalUniverseHero
+                    onSeeDemos={scrollToDemos}
+                    onTalkToUs={scrollToContact}
+                  />
+                </motion.div>
 
-              <SectionDivider glowColor="blue" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="cyan" />
+                </motion.div>
 
-              {/* 3. Featured POS Demo with Live Momo Recipe Depletion */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <InteractivePosDemo
-                  tables={tables}
-                  inventory={inventory}
-                  onTableUpdate={handleTableUpdate}
-                />
-              </motion.div>
+                {/* 2. What We Build */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <ServicesWhatWeBuild
+                    onSelectDemo={handleSelectDemo}
+                  />
+                </motion.div>
 
-              <SectionDivider glowColor="cyan" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="blue" />
+                </motion.div>
 
-              {/* 4. How We Work 4-step preview */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <HowWeWorkPreview />
-              </motion.div>
+                {/* 3. Featured POS Demo with Live Momo Recipe Depletion */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <InteractivePosDemo
+                    tables={tables}
+                    inventory={inventory}
+                    onTableUpdate={handleTableUpdate}
+                  />
+                </motion.div>
 
-              <SectionDivider glowColor="indigo" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="cyan" />
+                </motion.div>
 
-              {/* 5. Demos Grid & Detail Modals */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <DemosSection
-                  onContactClick={scrollToContact}
-                  selectedDemoId={selectedDemoId}
-                  onClearSelectedDemo={() => setSelectedDemoId(null)}
-                />
-              </motion.div>
+                {/* 4. How We Work 4-step preview */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <HowWeWorkPreview />
+                </motion.div>
 
-              <SectionDivider glowColor="cyan" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="indigo" />
+                </motion.div>
 
-              {/* 6. How We Work: 5-step vertical timeline & FAQ */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <HowWeWorkSection />
-              </motion.div>
+                {/* 5. Demos Grid & Detail Modals */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <DemosSection
+                    onContactClick={scrollToContact}
+                    selectedDemoId={selectedDemoId}
+                    onClearSelectedDemo={() => setSelectedDemoId(null)}
+                  />
+                </motion.div>
 
-              <SectionDivider glowColor="blue" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="cyan" />
+                </motion.div>
 
-              {/* 7. Founder Note by Saurav Suman */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <FounderNoteSection />
-              </motion.div>
+                {/* 6. How We Work: 5-step vertical timeline & FAQ */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <HowWeWorkSection />
+                </motion.div>
 
-              <SectionDivider glowColor="cyan" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="blue" />
+                </motion.div>
 
-              {/* 8. About: Founder story, 3 principles, India + Nepal */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <AboutSection />
-              </motion.div>
+                {/* 7. Founder Note by Saurav Suman */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <FounderNoteSection />
+                </motion.div>
 
-              <SectionDivider glowColor="indigo" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="cyan" />
+                </motion.div>
 
-              {/* 9. Final CTA */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <FinalCtaSection onContactClick={scrollToContact} />
-              </motion.div>
+                {/* 8. About: Founder story, 3 principles, India + Nepal */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <AboutSection />
+                </motion.div>
 
-              <SectionDivider glowColor="cyan" />
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="indigo" />
+                </motion.div>
 
-              {/* 10. Contact Form & WhatsApp */}
-              <motion.div
-                variants={sectionFadeUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-70px' }}
-              >
-                <ConversationalContact />
+                {/* 9. Final CTA */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <FinalCtaSection onContactClick={scrollToContact} />
+                </motion.div>
+
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SectionDivider glowColor="cyan" />
+                </motion.div>
+
+                {/* 10. Contact Form & WhatsApp */}
+                <motion.div
+                  variants={sectionFadeUpVariants}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <ConversationalContact />
+                </motion.div>
               </motion.div>
             </main>
           )}

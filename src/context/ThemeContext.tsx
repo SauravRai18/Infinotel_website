@@ -4,7 +4,7 @@ export type ThemeMode = 'dark' | 'light';
 
 interface ThemeContextType {
   theme: ThemeMode;
-  themeName: 'Deep Navy' | 'Clean Light';
+  themeName: 'Deep Navy';
   toggleTheme: () => void;
   setTheme: (theme: ThemeMode) => void;
 }
@@ -12,50 +12,37 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('infinotel-theme');
-      if (stored === 'light' || stored === 'dark') {
-        return stored;
-      }
-    }
-    return 'dark'; // Deep Navy is the default brand mode
-  });
+  // Clean Light mode is disabled for now — locked to signature Deep Navy (dark)
+  const [theme] = useState<ThemeMode>('dark');
 
-  const setTheme = (newTheme: ThemeMode) => {
-    setThemeState(newTheme);
+  const setTheme = (_newTheme: ThemeMode) => {
+    // Light mode is currently disabled
   };
 
   const toggleTheme = () => {
-    setThemeState(prev => (prev === 'dark' ? 'light' : 'dark'));
+    // Light mode is currently disabled
   };
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.remove('dark');
-      root.classList.add('light');
-      root.style.colorScheme = 'light';
-    } else {
-      root.classList.remove('light');
-      root.classList.add('dark');
-      root.style.colorScheme = 'dark';
-    }
+    root.classList.remove('light');
+    root.classList.add('dark');
+    root.style.colorScheme = 'dark';
 
     try {
-      localStorage.setItem('infinotel-theme', theme);
+      localStorage.setItem('infinotel-theme', 'dark');
     } catch {
       // ignore storage errors
     }
 
-    // Update browser theme-color meta tag
+    // Update browser theme-color meta tag to signature deep navy
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', theme === 'dark' ? '#0B1F5C' : '#F8FAFC');
+      metaThemeColor.setAttribute('content', '#0B1F5C');
     }
-  }, [theme]);
+  }, []);
 
-  const themeName = theme === 'dark' ? 'Deep Navy' : 'Clean Light';
+  const themeName: 'Deep Navy' = 'Deep Navy';
 
   return (
     <ThemeContext.Provider value={{ theme, themeName, toggleTheme, setTheme }}>

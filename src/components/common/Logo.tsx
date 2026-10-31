@@ -166,14 +166,14 @@ export const Logo: React.FC<LogoProps> = ({
 
       {/* Brand Typography */}
       {showText && (
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-center min-w-0">
           <div className="flex items-center gap-1.5 leading-tight">
-            <span className={`tracking-tight uppercase text-white font-black ${current.titleSize} transition-colors group-hover:text-cyan-300`}>
+            <span className={`tracking-tight uppercase text-white font-black ${current.titleSize} transition-colors group-hover:text-cyan-300 truncate`}>
               INFINOTEL
             </span>
           </div>
           {showSubtitle && (
-            <span className={`uppercase font-bold ${current.subSize} text-cyan-400/90 tracking-[0.24em] mt-0.5 leading-tight group-hover:text-cyan-300 transition-colors`}>
+            <span className={`uppercase font-bold ${current.subSize} text-cyan-400/90 tracking-[0.22em] mt-0.5 leading-tight group-hover:text-cyan-300 transition-colors hidden min-[440px]:block`}>
               PRIVATE LIMITED
             </span>
           )}

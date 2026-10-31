@@ -5,7 +5,36 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(), 
+      tailwindcss(),
+      {
+        name: 'analytics-endpoint',
+        configureServer(server) {
+          server.middlewares.use('/api/analytics', (req, res) => {
+            if (req.method === 'POST') {
+              let body = '';
+              req.on('data', chunk => { body += chunk; });
+              req.on('end', () => {
+                try {
+                  const event = JSON.parse(body || '{}');
+                  console.info('[Analytics Endpoint Logged]:', event);
+                } catch {
+                  console.info('[Analytics Endpoint Raw]:', body);
+                }
+                res.setHeader('Content-Type', 'application/json');
+                res.statusCode = 200;
+                res.end(JSON.stringify({ status: 'ok', logged: true }));
+              });
+            } else {
+              res.setHeader('Content-Type', 'application/json');
+              res.statusCode = 200;
+              res.end(JSON.stringify({ status: 'ok' }));
+            }
+          });
+        }
+      }
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

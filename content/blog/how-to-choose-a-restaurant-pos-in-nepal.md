@@ -2,7 +2,7 @@
 title: "How to choose a restaurant POS in Nepal (with eSewa and Khalti support)"
 description: "A practical guide for Kathmandu and Pokhara restaurant owners on choosing a reliable POS with offline billing, KOT printing, and native eSewa, Khalti, and Fonepay integration."
 slug: "how-to-choose-a-restaurant-pos-in-nepal"
-author: "Saurav Suman"
+author: "Infinotel Engineering"
 date: "2026-09-28"
 readingTime: "6 min read"
 category: "Restaurant POS"
@@ -18,7 +18,7 @@ relatedSolution: {
 # How to Choose a Restaurant POS in Nepal (with eSewa and Khalti Support)
 
 *Status: [REVIEW BEFORE PUBLISHING]*  
-*Author: Saurav Suman · Updated September 2026 · 6 min read*
+*Author: Infinotel Engineering · Updated September 2026 · 6 min read*
 
 Running a restaurant in Kathmandu, Pokhara, or Chitwan presents unique operational challenges that generic Western POS software cannot handle. Between frequent internet drops, erratic power cuts, split billing requirements, and the dominance of mobile digital wallets like **eSewa**, **Khalti**, and **Fonepay QR**, restaurant managers need billing infrastructure built specifically for the local market.
 

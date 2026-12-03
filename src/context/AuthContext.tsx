@@ -44,7 +44,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Default guest / demo founder profile for immediate exploration
         setUserProfile({
           userId: 'guest-founder',
-          email: 'saurav.suman.adtu@gmail.com',
+          email: 'contact@infinotel.com',
           displayName: 'Infinotel Executive',
           role: 'founder',
           organization: 'Infinotel Private Limited (India & Nepal Operations)'
@@ -102,7 +102,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (persona === 'founder') {
       setUserProfile({
         userId: 'demo-founder',
-        email: 'saurav.suman.adtu@gmail.com',
+        email: 'contact@infinotel.com',
         displayName: 'Infinotel Executive',
         role: 'founder',
         organization: 'Infinotel Private Limited (India & Nepal Operations)'
@@ -152,7 +152,7 @@ const defaultAuthContext: AuthContextType = {
   currentUser: null,
   userProfile: {
     userId: 'guest-founder',
-    email: 'saurav.suman.adtu@gmail.com',
+    email: 'contact@infinotel.com',
     displayName: 'Infinotel Executive',
     role: 'founder',
     organization: 'Infinotel Private Limited (India & Nepal Operations)'

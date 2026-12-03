@@ -2,7 +2,7 @@
 title: "Inventory Management Basics for Restaurants and Retail"
 description: "A pragmatic guide to par levels, raw ingredient depletion, batch tracking, and reducing stock loss for restaurants, cafés, and multi-branch retail stores."
 slug: "inventory-management-basics-for-restaurants-and-retail"
-author: "Saurav Suman"
+author: "Infinotel Engineering"
 date: "2026-10-02"
 readingTime: "7 min read"
 category: "Inventory & Supply Chain"
@@ -18,7 +18,7 @@ relatedSolution: {
 # Inventory Management Basics for Restaurants and Retail
 
 *Status: [REVIEW BEFORE PUBLISHING]*  
-*Author: Saurav Suman · Updated October 2026 · 7 min read*
+*Author: Infinotel Engineering · Updated October 2026 · 7 min read*
 
 Inventory is cash sitting on shelves in the form of raw ingredients, packaged goods, or finished products. Yet, in many restaurants and retail stores across India and Nepal, inventory management is treated as an afterthought—monitored only when a key item runs out in the middle of a rush or when spoiled dairy starts smelling in the walk-in cooler.
 

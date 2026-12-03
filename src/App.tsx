@@ -530,7 +530,7 @@ export default function App() {
                   <SectionDivider glowColor="blue" />
                 </motion.div>
 
-                {/* 7. Founder Note by Saurav Suman */}
+                {/* 7. Engineering Philosophy Note */}
                 <motion.div
                   variants={sectionFadeUpVariants}
                   initial={{ opacity: 0, y: 30 }}

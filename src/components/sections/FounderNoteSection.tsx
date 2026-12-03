@@ -17,8 +17,8 @@ export const FounderNoteSection: React.FC = () => {
         </blockquote>
 
         <div className="flex flex-col items-center">
-          <div className="text-base font-bold text-white">Saurav Suman</div>
-          <div className="text-xs text-cyan-400 font-mono mt-0.5">Founder, Infinotel Private Limited</div>
+          <div className="text-base font-bold text-white">Infinotel Private Limited</div>
+          <div className="text-xs text-cyan-400 font-mono mt-0.5">Connected Systems Architecture · India & Nepal</div>
           <a
             href="#about"
             className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white mt-3 transition-colors"

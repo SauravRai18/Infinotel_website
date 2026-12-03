@@ -408,7 +408,7 @@ export const InsightsListing: React.FC<InsightsListingProps> = ({
               Have questions about your tech stack or operations?
             </h3>
             <p className="text-sm text-slate-300">
-              Speak directly with Saurav and our engineering leads in Kathmandu or Delhi. Direct line via WhatsApp.
+              Speak directly with our engineering leads in Kathmandu or Delhi. Direct line via WhatsApp.
             </p>
           </div>
 

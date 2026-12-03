@@ -80,7 +80,7 @@ export const ConsoleModal: React.FC<ConsoleModalProps> = ({
   };
 
   const currentDisplayName = currentUser?.displayName || userProfile?.displayName || 'Infinotel Executive';
-  const currentEmail = currentUser?.email || userProfile?.email || 'saurav.suman.adtu@gmail.com';
+  const currentEmail = currentUser?.email || userProfile?.email || 'contact@infinotel.com';
   const currentRole = userProfile?.role ? userProfile.role.toUpperCase() : 'FOUNDER';
   const currentOrg = userProfile?.organization || 'Infinotel Private Limited (India & Nepal Operations)';
 

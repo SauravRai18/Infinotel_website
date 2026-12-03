@@ -2,7 +2,7 @@
 title: "Voice Bots for Call Centers: How Agent Assist Works"
 description: "How modern call centers use real-time AI Agent Assist: live speech-to-text, instant knowledge base retrieval, and automated call summaries to cut handle time by 35%."
 slug: "voice-bots-for-call-centers-how-agent-assist-works"
-author: "Saurav Suman"
+author: "Infinotel Engineering"
 date: "2026-10-01"
 readingTime: "7 min read"
 category: "Enterprise Support"
@@ -18,7 +18,7 @@ relatedSolution: {
 # Voice Bots for Call Centers: How Agent Assist Works
 
 *Status: [REVIEW BEFORE PUBLISHING]*  
-*Author: Saurav Suman · Updated October 2026 · 7 min read*
+*Author: Infinotel Engineering · Updated October 2026 · 7 min read*
 
 In traditional customer support centers, front-line agents are under immense cognitive strain. While listening attentively to a customer describe a complex issue, the agent must simultaneously:
 1. Search across three disjointed software databases (CRM, billing portal, warranty tracker).

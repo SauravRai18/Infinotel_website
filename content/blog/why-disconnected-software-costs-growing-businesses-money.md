@@ -2,7 +2,7 @@
 title: "Why Disconnected Software Costs Growing Businesses Money"
 description: "Billing in one app, stock in Excel, accounts in Tally, and WhatsApp orders everywhere. How software silos silently destroy operating margins for growing companies."
 slug: "why-disconnected-software-costs-growing-businesses-money"
-author: "Saurav Suman"
+author: "Infinotel Engineering"
 date: "2026-10-01"
 readingTime: "8 min read"
 category: "Enterprise Architecture"
@@ -18,7 +18,7 @@ relatedSolution: {
 # Why Disconnected Software Costs Growing Businesses Money
 
 *Status: [REVIEW BEFORE PUBLISHING]*  
-*Author: Saurav Suman · Updated October 2026 · 8 min read*
+*Author: Infinotel Engineering · Updated October 2026 · 8 min read*
 
 When a business is just starting out, picking whatever free or inexpensive SaaS tool is available seems smart:
 - A basic billing app for the cashier.

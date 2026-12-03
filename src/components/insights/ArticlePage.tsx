@@ -153,7 +153,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({
           <div className="p-4 rounded-xl bg-slate-900/80 border border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#1A73F5] to-cyan-400 flex items-center justify-center text-slate-950 font-black text-sm">
-                SS
+                <Sparkles className="w-5 h-5" />
               </div>
               <div>
                 <div className="text-sm font-bold text-white flex items-center gap-1.5">
@@ -163,7 +163,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-400">
-                  {article.authorRole || 'Founder & Systems Engineer'}
+                  {article.authorRole || 'Systems Engineering Team'}
                 </div>
               </div>
             </div>
@@ -263,14 +263,14 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({
         {/* Author Bio Box */}
         <div className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-5 my-10">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#1A73F5] to-cyan-400 flex items-center justify-center text-slate-950 font-black text-xl flex-shrink-0 shadow-lg">
-            SS
+            <Sparkles className="w-6 h-6" />
           </div>
           <div>
             <h4 className="text-base font-bold text-white mb-1">
-              About the Author: Saurav Suman
+              About Infinotel Engineering
             </h4>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-              Founder & Systems Engineer at Infinotel Private Limited. Designing low-latency distributed systems, bilingual Voice AI phone agents, and offline POS networks for businesses across India and Nepal.
+              Systems engineering team at Infinotel Private Limited. Designing low-latency distributed systems, bilingual Voice AI phone agents, and offline POS networks for businesses across India and Nepal.
             </p>
             <div className="flex items-center gap-4 text-xs font-semibold text-cyan-400">
               <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="hover:underline">

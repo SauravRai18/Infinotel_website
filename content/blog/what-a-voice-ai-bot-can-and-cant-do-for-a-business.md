@@ -2,7 +2,7 @@
 title: "What a Voice AI Bot Can and Can't Do for a Business"
 description: "Cutting through the AI hype: a realistic look at where conversational voice bots excel (inbound bookings, status inquiries) and where human empathy remains indispensable."
 slug: "what-a-voice-ai-bot-can-and-cant-do-for-a-business"
-author: "Saurav Suman"
+author: "Infinotel Engineering"
 date: "2026-09-30"
 readingTime: "6 min read"
 category: "Voice AI & Automation"
@@ -18,7 +18,7 @@ relatedSolution: {
 # What a Voice AI Bot Can and Can't Do for a Business
 
 *Status: [REVIEW BEFORE PUBLISHING]*  
-*Author: Saurav Suman · Updated September 2026 · 6 min read*
+*Author: Infinotel Engineering · Updated September 2026 · 6 min read*
 
 Over the past two years, conversational AI has triggered an avalanche of inflated marketing promises. Software vendors pitch autonomous voice agents as "miracle employees" who can supposedly replace entire sales teams, close complex enterprise deals over the phone, and handle angry customers flawlessly without human oversight.
 
@@ -35,7 +35,7 @@ During dinner rush hours (7:00 PM to 9:30 PM), restaurants miss dozens of phone 
 
 A tuned Voice AI agent:
 - Answers on the very first ring—24 hours a day, 7 days a week.
-- Understands intent naturally: *"Table for 4 tonight at 8:30 PM under Saurav."*
+- Understands intent naturally: *"Table for 4 tonight at 8:30 PM for dinner."*
 - Queries the live table reservation database in milliseconds.
 - Confirms availability, logs the booking, and instantly shoots a WhatsApp confirmation ticket to the caller's mobile number.
 

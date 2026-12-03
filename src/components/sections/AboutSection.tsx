@@ -56,36 +56,40 @@ export const AboutSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Founder Story Card + Founder Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-20">
-          
-          {/* First-person Founder Story */}
-          <div className="lg:col-span-8 bg-[#0D1533] border border-white/[0.08] rounded-2xl p-8 sm:p-10 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+        {/* Origin Story Card (No personal name or photo placeholder) */}
+        <div className="max-w-4xl mx-auto mb-20">
+          <div className="bg-[#0D1533] border border-white/[0.08] rounded-2xl p-8 sm:p-10 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
               <div>
                 <span className="text-xs font-mono uppercase text-cyan-400 font-semibold">
-                  Founder Note · First Person
+                  Engineering Thesis · Origin Story
                 </span>
                 <h3 className="text-xl font-bold text-white mt-1">
                   "Software shouldn't fight against itself."
                 </h3>
               </div>
-              <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-slate-900 border border-amber-500/30 text-amber-300">
-                [EDIT IN MY OWN WORDS]
-              </span>
+              <a
+                href={SITE_CONFIG.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-white inline-flex items-center gap-2 transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Infinotel on LinkedIn</span>
+              </a>
             </div>
 
             <div className="text-slate-300 space-y-4 text-base leading-relaxed font-normal">
               <p>
                 Having spent years working hands-on in telephony, Voice AI, and high-load distributed backend systems, 
-                I watched the same painful story play out in businesses across India and Nepal:
+                we watched the same painful story play out in businesses across India and Nepal:
               </p>
               <p className="pl-4 border-l-2 border-cyan-500/50 text-slate-200 italic">
                 A restaurant owner has one software for table orders, another for inventory, a separate ledger for accounts, 
                 missed telephone calls during rush hour, and none of them share data. Every night, someone is forced to manually re-enter numbers across three spreadsheets.
               </p>
               <p>
-                I founded <strong className="text-white">Infinotel Private Limited</strong> to solve this fundamental fragmentation. 
+                We built <strong className="text-white">Infinotel Private Limited</strong> to solve this fundamental fragmentation. 
                 We don't build generic SaaS bloatware. We engineer cohesive software systems where POS, inventory, ERP, and voice phone bots speak the exact same language in real time.
               </p>
               <p>
@@ -96,37 +100,10 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
               <div>
-                <div className="text-base font-bold text-white">Saurav Suman</div>
-                <div className="text-xs text-slate-400">Founder & Systems Architect, Infinotel Private Limited</div>
+                <div className="text-base font-bold text-white">Infinotel Private Limited</div>
+                <div className="text-xs text-slate-400">Systems Architecture & Engineering · India & Nepal</div>
               </div>
             </div>
-          </div>
-
-          {/* Founder Bio Card & Placeholder */}
-          <div className="lg:col-span-4 bg-[#0D1533] border border-white/[0.08] rounded-2xl p-7 flex flex-col items-center text-center">
-            {/* Photo Placeholder */}
-            <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-[#1A73F5]/30 to-[#0AA8F0]/20 border-2 border-dashed border-cyan-500/40 flex flex-col items-center justify-center p-4 mb-5 text-slate-400">
-              <div className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-cyan-400 font-bold mb-2">
-                SS
-              </div>
-              <span className="text-[10px] font-mono text-cyan-300">[ADD REAL PHOTO]</span>
-            </div>
-
-            <h4 className="text-lg font-bold text-white">Saurav Suman</h4>
-            <p className="text-xs text-cyan-400 font-semibold mb-3">Founder · Telephony & Systems Engineer</p>
-            <p className="text-xs text-slate-400 leading-relaxed mb-6">
-              Hands-on engineer specializing in voice telephony, low-latency data pipelines, and connected enterprise software.
-            </p>
-
-            <a
-              href={SITE_CONFIG.socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-2 transition-colors"
-            >
-              <Linkedin className="w-4 h-4 text-cyan-400" />
-              <span>Connect on LinkedIn [ADD LINK]</span>
-            </a>
           </div>
         </div>
 

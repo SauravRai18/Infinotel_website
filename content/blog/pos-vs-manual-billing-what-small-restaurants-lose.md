@@ -2,7 +2,7 @@
 title: "POS vs Manual Billing: What Small Restaurants Actually Lose Every Month"
 description: "An honest breakdown of the hidden financial leaks in small restaurants: handwritten KOT leaks, unbilled modifiers, inventory pilferage, and cashier calculation errors."
 slug: "pos-vs-manual-billing-what-small-restaurants-lose"
-author: "Saurav Suman"
+author: "Infinotel Engineering"
 date: "2026-09-29"
 readingTime: "7 min read"
 category: "Operations & Finance"
@@ -18,7 +18,7 @@ relatedSolution: {
 # POS vs Manual Billing: What Small Restaurants Actually Lose Every Month
 
 *Status: [REVIEW BEFORE PUBLISHING]*  
-*Author: Saurav Suman · Updated September 2026 · 7 min read*
+*Author: Infinotel Engineering · Updated September 2026 · 7 min read*
 
 When opening a small café, bistro, or 40-seat restaurant, many owners believe they can save money by sticking to carbon-copy paper KOTs and manual calculator billing. The thinking sounds reasonable: *"Software costs monthly fees, hardware requires upfront capital, and paper has worked for decades."*
 

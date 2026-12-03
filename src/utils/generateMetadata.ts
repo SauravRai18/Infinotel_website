@@ -209,8 +209,8 @@ export function buildArticleSchema(article: NonNullable<SEOPageConfig['article']
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
     author: {
-      '@type': 'Person',
-      name: article.authorName || 'Saurav Suman'
+      '@type': 'Organization',
+      name: article.authorName || 'Infinotel Private Limited'
     },
     publisher: {
       '@id': `${baseUrl}/#organization`

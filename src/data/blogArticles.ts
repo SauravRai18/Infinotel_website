@@ -5,8 +5,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'how-to-choose-a-restaurant-pos-in-nepal',
     title: 'How to Choose a Restaurant POS in Nepal (with eSewa and Khalti Support)',
     description: 'A practical guide for Kathmandu and Pokhara restaurant owners on choosing a reliable POS with offline billing, KOT printing, and native eSewa, Khalti, and Fonepay integration.',
-    author: 'Saurav Suman',
-    authorRole: 'Founder & Systems Engineer, Infinotel',
+    author: 'Infinotel Engineering',
+    authorRole: 'Systems Engineering, Infinotel',
     date: '2026-09-28',
     readingTime: '6 min read',
     category: 'Restaurant POS',
@@ -105,8 +105,8 @@ Without linked inventory, stock pilferage and unrecorded wastage erode restauran
     slug: 'pos-vs-manual-billing-what-small-restaurants-lose',
     title: 'POS vs Manual Billing: What Small Restaurants Actually Lose Every Month',
     description: 'An honest breakdown of the hidden financial leaks in small restaurants: handwritten KOT leaks, unbilled modifiers, inventory pilferage, and cashier calculation errors.',
-    author: 'Saurav Suman',
-    authorRole: 'Founder & Systems Engineer, Infinotel',
+    author: 'Infinotel Engineering',
+    authorRole: 'Systems Engineering, Infinotel',
     date: '2026-09-29',
     readingTime: '7 min read',
     category: 'Operations & Finance',
@@ -210,8 +210,8 @@ Modern POS software links every menu item to exact sub-ingredients. When 25 Butt
     slug: 'what-a-voice-ai-bot-can-and-cant-do-for-a-business',
     title: "What a Voice AI Bot Can and Can't Do for a Business",
     description: 'Cutting through the AI hype: a realistic look at where conversational voice bots excel (inbound bookings, status inquiries) and where human empathy remains indispensable.',
-    author: 'Saurav Suman',
-    authorRole: 'Founder & Systems Engineer, Infinotel',
+    author: 'Infinotel Engineering',
+    authorRole: 'Systems Engineering, Infinotel',
     date: '2026-09-30',
     readingTime: '6 min read',
     category: 'Voice AI & Automation',
@@ -243,7 +243,7 @@ During dinner rush hours (7:00 PM to 9:30 PM), restaurants miss dozens of phone 
 
 A tuned Voice AI agent:
 - Answers on the very first ring—24 hours a day, 7 days a week.
-- Understands intent naturally: *"Table for 4 tonight at 8:30 PM under Saurav."*
+- Understands intent naturally: *"Table for 4 tonight at 8:30 PM for dinner."*
 - Queries the live table reservation database in milliseconds.
 - Confirms availability, logs the booking, and instantly shoots a WhatsApp confirmation ticket to the caller's mobile number.
 
@@ -283,8 +283,8 @@ The most successful businesses do not use Voice AI to fire their team. They use 
     slug: 'voice-bots-for-call-centers-how-agent-assist-works',
     title: 'Voice Bots for Call Centers: How Agent Assist Works',
     description: 'How modern call centers use real-time AI Agent Assist: live speech-to-text, instant knowledge base retrieval, and automated call summaries to cut handle time by 35%.',
-    author: 'Saurav Suman',
-    authorRole: 'Founder & Systems Engineer, Infinotel',
+    author: 'Infinotel Engineering',
+    authorRole: 'Systems Engineering, Infinotel',
     date: '2026-10-01',
     readingTime: '7 min read',
     category: 'Enterprise Support',
@@ -340,8 +340,8 @@ In most BPOs and call centers, agents spend between 90 and 180 seconds after eve
     slug: 'why-disconnected-software-costs-growing-businesses-money',
     title: 'Why Disconnected Software Costs Growing Businesses Money',
     description: 'Billing in one app, stock in Excel, accounts in Tally, and WhatsApp orders everywhere. How software silos silently destroy operating margins for growing companies.',
-    author: 'Saurav Suman',
-    authorRole: 'Founder & Systems Engineer, Infinotel',
+    author: 'Infinotel Engineering',
+    authorRole: 'Systems Engineering, Infinotel',
     date: '2026-10-01',
     readingTime: '8 min read',
     category: 'Enterprise Architecture',
@@ -418,8 +418,8 @@ We architect solutions where:
     slug: 'inventory-management-basics-for-restaurants-and-retail',
     title: 'Inventory Management Basics for Restaurants and Retail',
     description: 'A pragmatic guide to par levels, raw ingredient depletion, batch tracking, and reducing stock loss for restaurants, cafés, and multi-branch retail stores.',
-    author: 'Saurav Suman',
-    authorRole: 'Founder & Systems Engineer, Infinotel',
+    author: 'Infinotel Engineering',
+    authorRole: 'Systems Engineering, Infinotel',
     date: '2026-10-02',
     readingTime: '7 min read',
     category: 'Inventory & Supply Chain',

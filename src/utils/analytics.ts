@@ -16,12 +16,23 @@ export interface AnalyticsPayload {
   click_duration_ms?: number;
   hover_to_click_latency_ms?: number;
   interaction_mode?: string;
+  interaction_type?: string;
+  button_variant?: string;
+  conversion_category?: string;
+  viewport_context?: string;
   event_origin?: string;
+  // Individual interaction counters
+  desktop_copy_clicks?: number;
+  mobile_copy_clicks?: number;
+  total_copy_clicks?: number;
+  chat_button_clicks?: number;
+  call_button_clicks?: number;
   // Hover intent metrics
   hover_dwell_ms?: number;
   cumulative_hover_dwell_ms?: number;
   hover_count?: number;
   intent_classification?: string;
+  high_intent_pulse_active?: boolean;
   converted_to_click?: boolean;
   [key: string]: unknown;
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Copy, Check } from 'lucide-react';
+import { MessageCircle, Copy, Check, Phone } from 'lucide-react';
 import { SITE_CONFIG, whatsappNumber } from '../../config/siteConfig';
 import { logAnalyticsEvent } from '../../utils/analytics';
 
@@ -40,13 +40,17 @@ export const FloatingWhatsApp: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [isHighIntent, setIsHighIntent] = useState(false);
 
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const copiedResetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const highIntentTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const highIntentCooldownRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Exact target phone numbers for clipboard and display
+  // Exact target phone numbers for clipboard, tel: URI, and display
   const targetPhoneNumber = '+91 7209216246';
   const rawNumberToCopy = '+91 7209216246';
+  const telUrl = `tel:+${whatsappNumber}`;
 
   // Interaction Timing & Hover Intent Refs
   const pressStartTimeRef = useRef<number | null>(null);
@@ -56,6 +60,12 @@ export const FloatingWhatsApp: React.FC = () => {
   const cumulativeHoverTimeRef = useRef<number>(0);
   const hasConvertedInCurrentHoverRef = useRef<boolean>(false);
   const activeElementTargetRef = useRef<string>('widget');
+
+  // Individual interaction counters per trigger type
+  const desktopCopyCountRef = useRef<number>(0);
+  const mobileCopyCountRef = useRef<number>(0);
+  const chatButtonCountRef = useRef<number>(0);
+  const callButtonCountRef = useRef<number>(0);
 
   // Calculates click or press-and-hold duration in milliseconds
   const getClickDuration = useCallback((): number => {
@@ -118,6 +128,8 @@ export const FloatingWhatsApp: React.FC = () => {
     return () => {
       if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
       if (copiedResetTimeoutRef.current) clearTimeout(copiedResetTimeoutRef.current);
+      if (highIntentTimerRef.current) clearTimeout(highIntentTimerRef.current);
+      if (highIntentCooldownRef.current) clearTimeout(highIntentCooldownRef.current);
     };
   }, []);
 
@@ -134,14 +146,26 @@ export const FloatingWhatsApp: React.FC = () => {
   )}`;
 
   /**
-   * Hover-intent entry handler: Begins dwell timer and increments hover session count
+   * Hover-intent entry handler: Begins dwell timer, increments hover count,
+   * and triggers subtle high_intent pulse after >= 1000ms dwell.
    */
   const handleWidgetMouseEnter = useCallback((targetName = 'widget') => {
+    if (highIntentCooldownRef.current) {
+      clearTimeout(highIntentCooldownRef.current);
+      highIntentCooldownRef.current = null;
+    }
+
     if (hoverStartTimeRef.current === null) {
       hoverStartTimeRef.current = performance.now();
       hasConvertedInCurrentHoverRef.current = false;
       hoverCountRef.current += 1;
+
+      if (highIntentTimerRef.current) clearTimeout(highIntentTimerRef.current);
+      highIntentTimerRef.current = setTimeout(() => {
+        setIsHighIntent(true);
+      }, 1000);
     }
+
     activeElementTargetRef.current = targetName;
     setShowTooltip(true);
   }, []);
@@ -152,9 +176,25 @@ export const FloatingWhatsApp: React.FC = () => {
   const handleWidgetMouseLeave = useCallback(() => {
     setShowTooltip(false);
 
+    if (highIntentTimerRef.current) {
+      clearTimeout(highIntentTimerRef.current);
+      highIntentTimerRef.current = null;
+    }
+
     if (hoverStartTimeRef.current !== null) {
       const dwellMs = Math.max(0, Math.round(performance.now() - hoverStartTimeRef.current));
       cumulativeHoverTimeRef.current += dwellMs;
+
+      const reachedHighIntent = dwellMs >= 1000;
+      if (reachedHighIntent && !hasConvertedInCurrentHoverRef.current) {
+        setIsHighIntent(true);
+        if (highIntentCooldownRef.current) clearTimeout(highIntentCooldownRef.current);
+        highIntentCooldownRef.current = setTimeout(() => {
+          setIsHighIntent(false);
+        }, 6000);
+      } else {
+        setIsHighIntent(false);
+      }
 
       // Filter out accidental cursor flybys (< 120ms) to maintain clean telemetry
       if (dwellMs >= 120) {
@@ -173,6 +213,7 @@ export const FloatingWhatsApp: React.FC = () => {
           cumulative_hover_dwell_ms: cumulativeHoverTimeRef.current,
           hover_count: hoverCountRef.current,
           intent_classification: intentClassification,
+          high_intent_pulse_active: reachedHighIntent,
           converted_to_click: hasConvertedInCurrentHoverRef.current,
           last_active_element: activeElementTargetRef.current,
           status: isOnline ? 'online' : 'outside_business_hours',
@@ -182,16 +223,27 @@ export const FloatingWhatsApp: React.FC = () => {
       }
 
       hoverStartTimeRef.current = null;
+    } else {
+      setIsHighIntent(false);
     }
   }, [isOnline, statusText, targetPhoneNumber]);
 
   /**
    * Copies the WhatsApp number to the user's clipboard and triggers a toast notification
-   * while logging click duration and hover-to-click latency.
+   * while logging individual Copy button analytics separately from the main chat button.
    */
-  const handleCopyNumber = useCallback(async (e: React.MouseEvent) => {
+  const handleCopyNumber = useCallback(async (
+    e: React.MouseEvent,
+    copyOrigin: 'desktop_copy_button' | 'mobile_copy_button'
+  ) => {
     e.stopPropagation();
     e.preventDefault();
+
+    if (copyOrigin === 'mobile_copy_button') {
+      mobileCopyCountRef.current += 1;
+    } else {
+      desktopCopyCountRef.current += 1;
+    }
 
     const clickDurationMs = getClickDuration();
     const now = performance.now();
@@ -200,6 +252,7 @@ export const FloatingWhatsApp: React.FC = () => {
       : 0;
 
     hasConvertedInCurrentHoverRef.current = true;
+    setIsHighIntent(false);
 
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -223,10 +276,22 @@ export const FloatingWhatsApp: React.FC = () => {
       logAnalyticsEvent('whatsapp_copy_number', {
         number: rawNumberToCopy,
         source: 'floating_whatsapp_widget',
+        interaction_type: 'copy_number',
+        button_variant: copyOrigin,
+        event_origin: copyOrigin,
+        conversion_category: 'number_copy',
+        viewport_context: copyOrigin === 'mobile_copy_button' ? 'mobile' : 'desktop',
+        intent: 'copy_whatsapp_number',
+        desktop_copy_clicks: desktopCopyCountRef.current,
+        mobile_copy_clicks: mobileCopyCountRef.current,
+        total_copy_clicks: desktopCopyCountRef.current + mobileCopyCountRef.current,
+        chat_button_clicks: chatButtonCountRef.current,
+        call_button_clicks: callButtonCountRef.current,
         click_duration_ms: clickDurationMs,
         hover_to_click_latency_ms: hoverToClickLatencyMs,
         cumulative_hover_dwell_ms: cumulativeHoverTimeRef.current + hoverToClickLatencyMs,
         hover_count: hoverCountRef.current,
+        high_intent_pulse_active: isHighIntent,
         interaction_mode: lastInteractionModeRef.current,
         status: isOnline ? 'online' : 'outside_business_hours',
         timestamp: new Date().toISOString(),
@@ -244,13 +309,19 @@ export const FloatingWhatsApp: React.FC = () => {
     } catch (err) {
       console.error('Failed to copy WhatsApp number', err);
     }
-  }, [rawNumberToCopy, isOnline, getClickDuration]);
+  }, [rawNumberToCopy, isOnline, isHighIntent, getClickDuration]);
 
   /**
-   * Logs the user's intent to the analytics endpoint whenever the WhatsApp button or wrapper is clicked,
-   * including exact click/hold duration and hover dwell latency.
+   * Logs click-to-call conversion events when the tel: Call link is clicked,
+   * without blocking native phone dialer invocation.
    */
-  const handleLogWhatsAppClick = (eventOrigin: string) => {
+  const handleCallClick = useCallback((
+    e: React.MouseEvent,
+    callOrigin: 'desktop_call_button' | 'mobile_call_button'
+  ) => {
+    e.stopPropagation();
+    callButtonCountRef.current += 1;
+
     const clickDurationMs = getClickDuration();
     const now = performance.now();
     const hoverToClickLatencyMs = hoverStartTimeRef.current !== null
@@ -258,6 +329,57 @@ export const FloatingWhatsApp: React.FC = () => {
       : 0;
 
     hasConvertedInCurrentHoverRef.current = true;
+    setIsHighIntent(false);
+
+    logAnalyticsEvent('click_to_call', {
+      source: 'floating_whatsapp_widget',
+      interaction_type: 'click_to_call',
+      button_variant: callOrigin,
+      event_origin: callOrigin,
+      conversion_category: 'click_to_call',
+      viewport_context: callOrigin === 'mobile_call_button' ? 'mobile' : 'desktop',
+      intent: 'initiate_phone_call',
+      targetPhone: targetPhoneNumber,
+      desktop_copy_clicks: desktopCopyCountRef.current,
+      mobile_copy_clicks: mobileCopyCountRef.current,
+      total_copy_clicks: desktopCopyCountRef.current + mobileCopyCountRef.current,
+      chat_button_clicks: chatButtonCountRef.current,
+      call_button_clicks: callButtonCountRef.current,
+      click_duration_ms: clickDurationMs,
+      hover_to_click_latency_ms: hoverToClickLatencyMs,
+      cumulative_hover_dwell_ms: cumulativeHoverTimeRef.current + hoverToClickLatencyMs,
+      hover_count: hoverCountRef.current,
+      high_intent_pulse_active: isHighIntent,
+      interaction_mode: lastInteractionModeRef.current,
+      status: isOnline ? 'online' : 'outside_business_hours',
+      statusText,
+    });
+  }, [getClickDuration, isHighIntent, isOnline, statusText, targetPhoneNumber]);
+
+  /**
+   * Logs main chat button clicks separately from status-card wrapper interactions,
+   * preventing duplicate click events via event propagation control.
+   */
+  const handleLogWhatsAppClick = (
+    eventOrigin: 'main_chat_button' | 'wrapper',
+    e?: React.MouseEvent
+  ) => {
+    if (eventOrigin === 'main_chat_button') {
+      e?.stopPropagation();
+      chatButtonCountRef.current += 1;
+    }
+
+    const clickDurationMs = getClickDuration();
+    const now = performance.now();
+    const hoverToClickLatencyMs = hoverStartTimeRef.current !== null
+      ? Math.max(0, Math.round(now - hoverStartTimeRef.current))
+      : 0;
+
+    hasConvertedInCurrentHoverRef.current = true;
+    const pulseWasActive = isHighIntent;
+    if (eventOrigin === 'main_chat_button') {
+      setIsHighIntent(false);
+    }
 
     const intentStrength =
       hoverToClickLatencyMs === 0
@@ -268,18 +390,29 @@ export const FloatingWhatsApp: React.FC = () => {
         ? 'deliberate_conversion'
         : 'sustained_consideration';
 
-    logAnalyticsEvent('whatsapp_click', {
+    const isMainChatButton = eventOrigin === 'main_chat_button';
+
+    logAnalyticsEvent(isMainChatButton ? 'whatsapp_click' : 'whatsapp_widget_interaction', {
       source: 'floating_whatsapp_widget',
+      interaction_type: isMainChatButton ? 'chat_redirect' : 'widget_container',
+      button_variant: isMainChatButton ? 'main_chat_button' : 'widget_wrapper',
       event_origin: eventOrigin,
-      intent: 'initiate_whatsapp_chat',
+      conversion_category: isMainChatButton ? 'direct_chat' : 'widget_engagement',
+      intent: isMainChatButton ? 'initiate_whatsapp_chat' : 'inspect_status_card',
       status: isOnline ? 'online' : 'outside_business_hours',
       statusText,
       targetPhone: SITE_CONFIG.whatsappNumber,
+      desktop_copy_clicks: desktopCopyCountRef.current,
+      mobile_copy_clicks: mobileCopyCountRef.current,
+      total_copy_clicks: desktopCopyCountRef.current + mobileCopyCountRef.current,
+      chat_button_clicks: chatButtonCountRef.current,
+      call_button_clicks: callButtonCountRef.current,
       click_duration_ms: clickDurationMs,
       hover_to_click_latency_ms: hoverToClickLatencyMs,
       cumulative_hover_dwell_ms: cumulativeHoverTimeRef.current + hoverToClickLatencyMs,
       hover_count: hoverCountRef.current,
       hover_intent_strength: intentStrength,
+      high_intent_pulse_active: pulseWasActive,
       interaction_mode: lastInteractionModeRef.current,
       clientLocalTime: new Date().toISOString(),
     });
@@ -366,12 +499,11 @@ export const FloatingWhatsApp: React.FC = () => {
               </div>
             </div>
 
-            {/* Clickable WhatsApp Number with Copy Action */}
-            <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
-              <span className="text-[10px] text-slate-400 font-medium">WhatsApp:</span>
+            {/* Clickable WhatsApp Number with Copy & Call Actions */}
+            <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={handleCopyNumber}
+                onClick={(e) => handleCopyNumber(e, 'desktop_copy_button')}
                 onPointerDown={(e) => handlePointerDown(e, 'desktop_copy_button')}
                 onKeyDown={(e) => handleKeyDown(e, 'desktop_copy_button')}
                 className="group/copy inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-500/40 transition-colors text-xs font-mono font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer active:scale-95"
@@ -385,27 +517,71 @@ export const FloatingWhatsApp: React.FC = () => {
                   <Copy className="w-3 h-3 text-slate-400 group-hover/copy:text-emerald-300 transition-colors" />
                 )}
               </button>
+
+              <a
+                href={telUrl}
+                onClick={(e) => handleCallClick(e, 'desktop_call_button')}
+                onPointerDown={(e) => handlePointerDown(e, 'desktop_call_button')}
+                onKeyDown={(e) => handleKeyDown(e, 'desktop_call_button')}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 hover:border-cyan-400/50 transition-colors text-xs font-medium text-cyan-300 hover:text-cyan-200 cursor-pointer active:scale-95"
+                title={`Call ${targetPhoneNumber}`}
+                aria-label={`Call Infinotel at ${targetPhoneNumber}`}
+              >
+                <Phone className="w-3 h-3" />
+                <span>Call</span>
+              </a>
             </div>
           </div>
 
           {/* Floating WhatsApp Action Button */}
           <div className="relative">
-            <a
+            <motion.a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => handleLogWhatsAppClick('button')}
-              onPointerDown={(e) => handlePointerDown(e, 'action_button')}
-              onKeyDown={(e) => handleKeyDown(e, 'action_button')}
-              onMouseEnter={() => handleWidgetMouseEnter('action_button')}
-              onFocus={() => handleWidgetMouseEnter('action_button')}
+              onClick={(e) => handleLogWhatsAppClick('main_chat_button', e)}
+              onPointerDown={(e) => handlePointerDown(e, 'main_chat_button')}
+              onKeyDown={(e) => handleKeyDown(e, 'main_chat_button')}
+              onMouseEnter={() => handleWidgetMouseEnter('main_chat_button')}
+              onFocus={() => handleWidgetMouseEnter('main_chat_button')}
               onBlur={handleWidgetMouseLeave}
-              className="group relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-xl shadow-emerald-500/30 hover:shadow-emerald-400/50 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
+              animate={
+                isHighIntent
+                  ? {
+                      scale: [1, 1.045, 1],
+                      boxShadow: [
+                        '0 14px 28px -6px rgba(16, 185, 129, 0.35)',
+                        '0 18px 36px -4px rgba(52, 211, 153, 0.65)',
+                        '0 14px 28px -6px rgba(16, 185, 129, 0.35)',
+                      ],
+                    }
+                  : { scale: 1 }
+              }
+              transition={
+                isHighIntent
+                  ? { duration: 2, repeat: Infinity, ease: 'easeInOut' }
+                  : { duration: 0.2 }
+              }
+              data-high-intent={isHighIntent ? 'true' : 'false'}
+              className={`group relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-xl shadow-emerald-500/30 hover:shadow-emerald-400/50 hover:scale-105 active:scale-95 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer ${
+                isHighIntent ? 'ring-2 ring-emerald-300/60 ring-offset-2 ring-offset-[#070C1E]' : ''
+              }`}
               aria-label={`Chat on WhatsApp with Infinotel at +91 7209216246 - ${statusText} (9 AM - 6 PM IST)`}
               title={`Chat on WhatsApp (${targetPhoneNumber}): ${statusText} (9 AM - 6 PM IST)`}
             >
-              {/* Ambient ping ring when online */}
-              {isOnline && (
+              {/* Subtle soft pulse aura when high_intent is detected from hover dwell */}
+              {isHighIntent && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scale: 0.95, opacity: 0.45 }}
+                  animate={{ scale: [1, 1.32, 1], opacity: [0.45, 0.08, 0.45] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-0 rounded-full bg-emerald-300/50 pointer-events-none"
+                />
+              )}
+
+              {/* Ambient ping ring when online (suppressed during high-intent pulse to avoid visual clash) */}
+              {isOnline && !isHighIntent && (
                 <span className="absolute inset-0 rounded-full bg-emerald-400 opacity-40 animate-ping pointer-events-none" />
               )}
 
@@ -425,20 +601,38 @@ export const FloatingWhatsApp: React.FC = () => {
                   }`}
                 />
               </span>
-            </a>
+            </motion.a>
 
-            {/* Mobile quick-copy chip when hovered or tapped */}
-            <div className="md:hidden absolute bottom-full right-0 mb-2 pointer-events-auto">
+            {/* Mobile quick-actions: Call + Copy chips with >= 44px accessible touch targets */}
+            <div className="md:hidden absolute bottom-full right-0 mb-0 pointer-events-auto flex items-center gap-1.5">
+              <a
+                href={telUrl}
+                onClick={(e) => handleCallClick(e, 'mobile_call_button')}
+                onPointerDown={(e) => handlePointerDown(e, 'mobile_call_button')}
+                onKeyDown={(e) => handleKeyDown(e, 'mobile_call_button')}
+                className="group/mobile-call relative min-h-[44px] min-w-[44px] px-0.5 py-2 inline-flex items-center justify-center bg-transparent active:scale-95 cursor-pointer touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-full"
+                title={`Tap to call ${targetPhoneNumber}`}
+                aria-label={`Call Infinotel at ${targetPhoneNumber}`}
+              >
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 border border-cyan-500/40 group-hover/mobile-call:border-cyan-400/70 text-[11px] font-medium text-cyan-300 shadow-lg backdrop-blur-sm whitespace-nowrap transition-colors">
+                  <Phone className="w-3 h-3 text-cyan-400" />
+                  <span>Call</span>
+                </span>
+              </a>
+
               <button
                 type="button"
-                onClick={handleCopyNumber}
+                onClick={(e) => handleCopyNumber(e, 'mobile_copy_button')}
                 onPointerDown={(e) => handlePointerDown(e, 'mobile_copy_button')}
                 onKeyDown={(e) => handleKeyDown(e, 'mobile_copy_button')}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-emerald-500/40 text-[11px] font-mono text-emerald-300 shadow-lg backdrop-blur-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                className="group/mobile-copy relative min-h-[44px] min-w-[44px] pl-1 pr-0 py-2 inline-flex items-center justify-end bg-transparent active:scale-95 cursor-pointer touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-full"
                 title="Tap to copy +91 7209216246"
+                aria-label={`Copy WhatsApp number ${targetPhoneNumber} to clipboard`}
               >
-                <span>+91 7209216246</span>
-                {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-emerald-400/80" />}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-emerald-500/40 group-hover/mobile-copy:border-emerald-400/60 text-[11px] font-mono text-emerald-300 shadow-lg backdrop-blur-sm whitespace-nowrap transition-colors">
+                  <span>+91 7209216246</span>
+                  {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-emerald-400/80" />}
+                </span>
               </button>
             </div>
           </div>

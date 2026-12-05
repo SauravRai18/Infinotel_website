@@ -434,7 +434,7 @@ export const FloatingWhatsApp: React.FC = () => {
           onPointerDown={(e) => handlePointerDown(e, 'wrapper')}
           onMouseEnter={() => handleWidgetMouseEnter('wrapper')}
           onMouseLeave={handleWidgetMouseLeave}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-3 select-none"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-3 select-none max-w-[calc(100vw-2rem)]"
           aria-label="Floating WhatsApp Help"
         >
           {/* Toast Notification Confirmation for Number Copied */}

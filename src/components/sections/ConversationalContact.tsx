@@ -114,7 +114,7 @@ export const ConversationalContact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#070C1E] border-t border-white/[0.08] relative">
+    <section id="contact" className="py-24 bg-[#070C1E] border-t border-white/[0.08] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
@@ -134,7 +134,7 @@ export const ConversationalContact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Conversational 3-Step Form (8 Columns) */}
-          <div className="lg:col-span-8 bg-[#0D1533] border border-white/[0.08] rounded-2xl p-7 sm:p-10 shadow-2xl">
+          <div className="lg:col-span-8 min-w-0 bg-[#0D1533] border border-white/[0.08] rounded-2xl p-6 sm:p-10 shadow-2xl">
             
             {/* Step Progress Indicators */}
             <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/[0.08]">

@@ -232,7 +232,7 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
         {/* Live POS Interface Simulator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* LEFT: Floor Plan Table Grid (4 cols) */}
-          <div className="lg:col-span-4 bg-slate-900/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md">
+          <div className="lg:col-span-4 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
               <div>
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">Dining Floor Plan</h3>
@@ -305,7 +305,7 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
           </div>
 
           {/* MIDDLE: Active Table Digital Ticket & Payment (4 cols) */}
-          <div className="lg:col-span-4 bg-slate-900/90 border border-white/10 rounded-2xl p-5 backdrop-blur-md flex flex-col justify-between">
+          <div className="lg:col-span-4 min-w-0 bg-slate-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
                 <div className="flex items-center gap-2">
@@ -406,7 +406,7 @@ export const InteractivePosDemo: React.FC<InteractivePosDemoProps> = ({
           </div>
 
           {/* RIGHT: Live Connected Inventory Ledger (4 cols) */}
-          <div className="lg:col-span-4 bg-slate-900/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md">
+          <div className="lg:col-span-4 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md">
             <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
               <div className="flex items-center gap-2">
                 <Boxes className="w-4 h-4 text-blue-400" />

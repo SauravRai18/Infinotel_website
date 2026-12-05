@@ -52,9 +52,9 @@ export const Footer: React.FC<FooterProps> = ({ onEasterEgg }) => {
         </div>
 
         {/* Multi-Column Sitemap */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-14 border-b border-white/[0.08] text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-14 border-b border-white/[0.08] text-xs">
           {/* Col 1: Solutions */}
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             <span className="font-mono uppercase text-slate-400 block tracking-wider text-[11px] font-bold">Solutions</span>
             <ul className="space-y-2 text-slate-300">
               <li><a href="#services" className="hover:text-cyan-400 transition-colors">Restaurant POS (Nepal & India)</a></li>
@@ -67,20 +67,20 @@ export const Footer: React.FC<FooterProps> = ({ onEasterEgg }) => {
           </div>
 
           {/* Col 2: Navigation */}
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             <span className="font-mono uppercase text-slate-400 block tracking-wider text-[11px] font-bold">Showcase Navigation</span>
             <ul className="space-y-2 text-slate-300">
               <li><a href="#services" className="hover:text-cyan-400 transition-colors">What We Build</a></li>
               <li><a href="#demos" className="hover:text-cyan-400 transition-colors">Interactive Demos</a></li>
               <li><a href="#restaurant-pos" className="hover:text-cyan-400 transition-colors">Featured POS Mini-Demo</a></li>
               <li><a href="#how-we-work" className="hover:text-cyan-400 transition-colors">5-Step Engineering Timeline</a></li>
-              <li><a href="#about" className="hover:text-cyan-400 transition-colors">Founder Story & 3 Principles</a></li>
+              <li><a href="#about" className="hover:text-cyan-400 transition-colors">Principles & Ethos</a></li>
               <li><a href="#contact" className="hover:text-cyan-400 transition-colors">Contact Form</a></li>
             </ul>
           </div>
 
           {/* Col 3: Presence & Regional Hubs */}
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             <span className="font-mono uppercase text-slate-400 block tracking-wider text-[11px] font-bold">Regional Presence</span>
             <ul className="space-y-2 text-slate-300">
               <li><span className="text-white font-medium">India:</span> Delhi NCR · Bengaluru</li>
@@ -92,12 +92,12 @@ export const Footer: React.FC<FooterProps> = ({ onEasterEgg }) => {
           </div>
 
           {/* Col 4: Direct Contact */}
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             <span className="font-mono uppercase text-slate-400 block tracking-wider text-[11px] font-bold">Direct Engineering Contact</span>
             <ul className="space-y-2 text-slate-300">
               <li>
-                <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 break-all">
+                  <Mail className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                   <span>{SITE_CONFIG.contactEmail}</span>
                 </a>
               </li>

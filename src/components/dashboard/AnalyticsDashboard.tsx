@@ -150,7 +150,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
   };
 
   return (
-    <section id="analytics" className={`relative bg-[#090B10] text-slate-100 ${isCompact ? 'py-4' : 'py-24'} ${className}`}>
+    <section id="analytics" className={`relative overflow-hidden bg-[#090B10] text-slate-100 ${isCompact ? 'py-4' : 'py-24'} ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         {!isCompact && (
@@ -217,7 +217,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
         )}
 
         {/* Top Summary Stat Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="p-5 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-cyan-500/30 transition-all shadow-lg shadow-black/40">
             <div className="flex items-center justify-between text-xs text-slate-400 font-mono mb-2">
               <span>GROSS VOLUME (GMV)</span>
@@ -313,7 +313,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
         {/* Main Charts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
           {/* Main AreaChart: Volume & Projection (8 cols) */}
-          <div className="lg:col-span-8 p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl">
+          <div className="lg:col-span-8 min-w-0 p-4 sm:p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 mb-6 gap-2">
               <div>
                 <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
@@ -395,7 +395,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
           </div>
 
           {/* Operational Load Breakdown: Donut Chart (4 cols) */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl flex flex-col justify-between">
+          <div className="lg:col-span-4 min-w-0 p-4 sm:p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                 <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
@@ -450,7 +450,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
         {/* Secondary Charts: Throughput BarChart & Cross-Border Latency LineChart */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* BarChart: Operations / sec by Node (6 cols) */}
-          <div className="lg:col-span-6 p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl">
+          <div className="lg:col-span-6 min-w-0 p-4 sm:p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl">
             <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
               <div>
                 <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
@@ -492,7 +492,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
           </div>
 
           {/* LineChart: P99 Mesh Latency Telemetry (6 cols) */}
-          <div className="lg:col-span-6 p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl">
+          <div className="lg:col-span-6 min-w-0 p-4 sm:p-6 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-md shadow-xl">
             <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
               <div>
                 <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">

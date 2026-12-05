@@ -40,7 +40,7 @@ export const DemosSection: React.FC<DemosSectionProps> = ({
   };
 
   return (
-    <section id="demos" className="py-24 bg-[#0B1535]/50 border-t border-white/[0.08] relative">
+    <section id="demos" className="py-24 bg-[#0B1535]/50 border-t border-white/[0.08] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}

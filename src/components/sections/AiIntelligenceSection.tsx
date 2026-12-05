@@ -151,8 +151,8 @@ export const AiIntelligenceSection: React.FC = () => {
         {/* Dynamic State Pipeline Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Main Vector Particle Canvas (8 cols) */}
-          <div className="lg:col-span-8 bg-slate-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+          <div className="lg:col-span-8 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10 mb-4">
               <div className="flex items-center gap-2 font-mono text-xs text-slate-300 uppercase">
                 <Sparkles className="w-4 h-4 text-emerald-400" />
                 <span>Abstract Vector Field Representation</span>
@@ -195,7 +195,7 @@ export const AiIntelligenceSection: React.FC = () => {
           </div>
 
           {/* RIGHT: Concrete Ground Outcomes (4 cols) */}
-          <div className="lg:col-span-4 bg-slate-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-4">
+          <div className="lg:col-span-4 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md space-y-4">
             <h3 className="text-xs font-mono uppercase text-slate-400">
               Quantifiable Business Impact
             </h3>

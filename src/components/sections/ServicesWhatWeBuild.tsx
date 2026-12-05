@@ -26,9 +26,9 @@ export const ServicesWhatWeBuild: React.FC<ServicesWhatWeBuildProps> = ({ onSele
   };
 
   return (
-    <section id="services" className="py-24 bg-[#070C1E] border-t border-white/[0.06] relative">
+    <section id="services" className="py-24 bg-[#070C1E] border-t border-white/[0.06] relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-blue-900/10 via-cyan-900/10 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] h-[500px] bg-gradient-to-r from-blue-900/10 via-cyan-900/10 to-transparent blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}

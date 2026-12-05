@@ -317,10 +317,10 @@ export const DigitalUniverseHero: React.FC<DigitalUniverseHeroProps> = ({
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         {/* Subtle Brand Ribbon */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 sm:mb-8 rounded-full bg-slate-900/90 border border-cyan-500/25 text-xs text-slate-300 shadow-sm backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+        <div className="inline-flex flex-wrap justify-center items-center gap-x-2 gap-y-1 px-3.5 py-1.5 mb-6 sm:mb-8 rounded-full bg-slate-900/90 border border-cyan-500/25 text-xs text-slate-300 shadow-sm backdrop-blur-md max-w-full">
+          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse flex-shrink-0" />
           <span className="font-semibold text-cyan-300">INFINOTEL PRIVATE LIMITED</span>
-          <span className="text-slate-600">·</span>
+          <span className="text-slate-600 hidden sm:inline">·</span>
           <span className="text-slate-300">Starting in India and Nepal. Built for everywhere.</span>
         </div>
 

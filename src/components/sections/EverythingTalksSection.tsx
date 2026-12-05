@@ -71,15 +71,15 @@ export const EverythingTalksSection: React.FC = () => {
         {/* Live Network Bus Visualizer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Bus Visualization Canvas / Container (7 cols) */}
-          <div className="lg:col-span-7 bg-slate-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-                <h3 className="text-sm font-bold text-white font-mono uppercase">
+          <div className="lg:col-span-7 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10 mb-6">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping flex-shrink-0" />
+                <h3 className="text-xs sm:text-sm font-bold text-white font-mono uppercase truncate">
                   Sub-Millisecond Message Highway
                 </h3>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-shrink-0">
                 <button
                   onClick={() => setIsAutoPlay(!isAutoPlay)}
                   className="px-2.5 py-1 rounded text-xs font-mono bg-slate-800 text-slate-300 hover:text-white border border-white/10 flex items-center gap-1 cursor-pointer"
@@ -91,40 +91,40 @@ export const EverythingTalksSection: React.FC = () => {
             </div>
 
             {/* Visual Highway Animation Frame */}
-            <div className="relative p-6 rounded-xl bg-black/60 border border-white/5 overflow-hidden min-h-[260px] flex flex-col justify-between">
+            <div className="relative p-4 sm:p-6 rounded-xl bg-black/60 border border-white/5 overflow-hidden min-h-[260px] flex flex-col justify-between">
               {/* Origin & Destination Nodes */}
-              <div className="flex items-center justify-between relative z-10">
-                <div className="p-3.5 rounded-xl bg-slate-800 border border-cyan-500/40 text-left shadow-lg shadow-cyan-950/40">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-2 relative z-10">
+                <div className="w-full sm:w-auto p-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-center sm:text-left shadow-lg shadow-cyan-950/40">
                   <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block">EMITTER</span>
                   <span className="text-sm font-bold text-white">{activePacket.from}</span>
                 </div>
 
-                <div className="flex flex-col items-center px-4">
-                  <span className="text-[11px] font-mono text-slate-400 mb-1">{activePacket.channel}</span>
-                  <div className="w-36 sm:w-48 h-[2px] bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 relative">
+                <div className="flex flex-col items-center px-2 sm:px-4 w-full sm:w-auto">
+                  <span className="text-[11px] font-mono text-slate-400 mb-1 truncate max-w-full">{activePacket.channel}</span>
+                  <div className="w-full max-w-[10rem] sm:w-44 h-[2px] bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 relative">
                     <span className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white shadow-[0_0_12px_#22D3EE] animate-pulse" />
                   </div>
                   <span className="text-[10px] font-mono text-cyan-400 mt-1 tabular-nums">P99: {activePacket.latency}</span>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-800 border border-violet-500/40 text-right shadow-lg shadow-violet-950/40">
+                <div className="w-full sm:w-auto p-3 rounded-xl bg-slate-800 border border-violet-500/40 text-center sm:text-right shadow-lg shadow-violet-950/40">
                   <span className="text-[10px] font-mono text-violet-400 uppercase tracking-widest block">CONSUMER</span>
                   <span className="text-sm font-bold text-white">{activePacket.to}</span>
                 </div>
               </div>
 
               {/* Live Payload Inspector */}
-              <div className="mt-6 p-4 rounded-lg bg-[#07080D] border border-white/10 font-mono text-xs text-slate-300">
+              <div className="mt-6 p-4 rounded-lg bg-[#07080D] border border-white/10 font-mono text-xs text-slate-300 min-w-0">
                 <div className="text-slate-400 text-[10px] uppercase mb-1">Raw Payload Stream</div>
                 <div className="text-cyan-300 font-semibold truncate mb-1">{activePacket.payload}</div>
                 <div className="text-slate-400 text-[11px] flex items-center gap-1.5">
-                  <span className="text-emerald-400 font-bold">✓ Executed:</span>
-                  <span>{activePacket.action}</span>
+                  <span className="text-emerald-400 font-bold flex-shrink-0">✓ Executed:</span>
+                  <span className="truncate">{activePacket.action}</span>
                 </div>
               </div>
 
               {/* Packet selector tabs */}
-              <div className="flex items-center gap-2 mt-4 pt-3 border-t border-white/5">
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 mt-4 pt-3 border-t border-white/5">
                 {DATA_BUS_PACKETS.map((pkt, idx) => (
                   <button
                     key={pkt.id}
@@ -132,7 +132,7 @@ export const EverythingTalksSection: React.FC = () => {
                       setActivePacketIndex(idx);
                       setIsAutoPlay(false);
                     }}
-                    className={`flex-1 py-1.5 px-2 rounded text-[11px] font-mono truncate transition-all cursor-pointer ${
+                    className={`sm:flex-1 py-1.5 px-2 rounded text-[11px] font-mono truncate transition-all cursor-pointer ${
                       activePacketIndex === idx 
                         ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold' 
                         : 'bg-slate-800/40 text-slate-400 hover:text-white border border-transparent'

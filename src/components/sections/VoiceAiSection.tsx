@@ -110,8 +110,8 @@ export const VoiceAiSection: React.FC = () => {
         {/* Live Audio Acoustic Stage Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Visual Waveform & Audio Player (7 cols) */}
-          <div className="lg:col-span-7 bg-slate-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+          <div className="lg:col-span-7 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10 mb-4">
               <div className="flex items-center gap-2.5">
                 <Volume2 className="w-4 h-4 text-pink-400" />
                 <span className="text-xs font-mono uppercase text-slate-300">
@@ -164,7 +164,7 @@ export const VoiceAiSection: React.FC = () => {
           </div>
 
           {/* RIGHT: Structured Intent & Entity Breakdown (5 cols) */}
-          <div className="lg:col-span-5 bg-slate-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md">
+          <div className="lg:col-span-5 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
             <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
               <h3 className="text-xs font-mono uppercase text-slate-300">
                 Structured Intent Breakdown

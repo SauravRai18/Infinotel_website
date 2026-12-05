@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '../../config/siteConfig';
 
 export const FounderNoteSection: React.FC = () => {
   return (
-    <section className="py-20 bg-[#070C1E] border-t border-white/[0.06] relative">
+    <section className="py-20 bg-[#070C1E] border-t border-white/[0.06] relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-6 text-cyan-400">
           <Quote className="w-6 h-6" />

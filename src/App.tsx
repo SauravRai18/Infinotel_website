@@ -312,7 +312,7 @@ export default function App() {
       : 'home-view';
 
   return (
-    <div className="min-h-screen bg-[#070C1E] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-200">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#070C1E] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-200">
       
       {/* Short skippable startup loader (<1.5s) */}
       {startupLoading && (
@@ -383,7 +383,7 @@ export default function App() {
             </motion.div>
           ) : (
             /* Home Showcase View */
-            <main className="flex-1">
+            <main className="flex-1 w-full min-w-0 overflow-x-hidden">
               <motion.div
                 variants={staggerContainerVariants}
                 initial="hidden"

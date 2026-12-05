@@ -39,28 +39,28 @@ export const TheProblemSection: React.FC<{ onJumpPos: () => void }> = ({ onJumpP
           </p>
 
           {/* Interactive State Toggle */}
-          <div className="mt-8 inline-flex items-center p-1.5 rounded-xl bg-slate-900/90 border border-white/10 shadow-xl">
+          <div className="mt-8 inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-xl bg-slate-900/90 border border-white/10 shadow-xl max-w-full">
             <button
               onClick={() => setActiveMode('fragmented')}
-              className={`px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
+              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
                 activeMode === 'fragmented'
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+              <AlertTriangle className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />
               <span>Legacy Silos (Disconnected)</span>
             </button>
 
             <button
               onClick={() => setActiveMode('unified')}
-              className={`px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
+              className={`px-3.5 sm:px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
                 activeMode === 'unified'
                   ? 'bg-cyan-500 text-[#07080D] font-bold shadow-lg shadow-cyan-500/20'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Infinotel Unified Mesh</span>
             </button>
           </div>
@@ -223,8 +223,8 @@ export const TheProblemSection: React.FC<{ onJumpPos: () => void }> = ({ onJumpP
 
         {/* Dynamic Transition Banner */}
         <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-4 p-4 rounded-2xl bg-slate-900/90 border border-white/10 backdrop-blur-md">
-            <div className="text-left">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-white/10 backdrop-blur-md max-w-full">
+            <div className="text-center sm:text-left">
               <p className="text-xs text-slate-400 font-mono">EXPERIENCE IT IN ACTION</p>
               <p className="text-sm font-semibold text-white">
                 See how a single table billing in our live POS deducts raw inventory in real time.
@@ -232,7 +232,7 @@ export const TheProblemSection: React.FC<{ onJumpPos: () => void }> = ({ onJumpP
             </div>
             <button
               onClick={onJumpPos}
-              className="px-4 py-2 text-xs font-semibold text-white bg-cyan-500 hover:bg-cyan-400 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
+              className="w-full sm:w-auto justify-center px-4 py-2.5 text-xs font-semibold text-white bg-cyan-500 hover:bg-cyan-400 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95 flex-shrink-0"
             >
               <span>Test Live POS Demo</span>
               <ArrowRight className="w-3.5 h-3.5" />

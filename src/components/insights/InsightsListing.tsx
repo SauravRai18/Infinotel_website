@@ -102,11 +102,11 @@ export const InsightsListing: React.FC<InsightsListingProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#070C1E] text-slate-100 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#070C1E] text-slate-100 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         
         {/* Navigation Breadcrumb / Back button */}
-        <div className="flex items-center justify-between pb-8 mb-8 border-b border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-8 mb-8 border-b border-white/10">
           <button
             onClick={onBackToHome}
             className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 font-semibold cursor-pointer group transition-colors"
@@ -402,7 +402,7 @@ export const InsightsListing: React.FC<InsightsListingProps> = ({
         )}
 
         {/* Bottom Direct Help Card */}
-        <div className="mt-16 p-8 rounded-2xl bg-gradient-to-r from-blue-950/60 via-slate-900 to-cyan-950/40 border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-16 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blue-950/60 via-slate-900 to-cyan-950/40 border border-cyan-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h3 className="text-xl font-bold text-white mb-1">
               Have questions about your tech stack or operations?
@@ -412,7 +412,7 @@ export const InsightsListing: React.FC<InsightsListingProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <a
               href={SITE_CONFIG.getWhatsAppUrl('Resources Hub Bottom')}
               target="_blank"

@@ -92,7 +92,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#070C1E] text-slate-100 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#070C1E] text-slate-100 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         
         {/* Navigation Breadcrumb */}
@@ -216,8 +216,21 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({
         )}
 
         {/* Markdown Content Area */}
-        <div className="prose prose-invert prose-cyan max-w-none prose-headings:scroll-mt-32 prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-white/10 prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-300 prose-strong:text-white prose-table:text-sm prose-th:bg-slate-900 prose-th:p-3 prose-td:p-3 prose-td:border-b prose-td:border-white/10">
-          <ReactMarkdown>
+        <div className="prose prose-invert prose-cyan max-w-none overflow-hidden prose-headings:scroll-mt-32 prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-white/10 prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-300 prose-strong:text-white prose-table:text-sm prose-th:bg-slate-900 prose-th:p-3 prose-td:p-3 prose-td:border-b prose-td:border-white/10">
+          <ReactMarkdown
+            components={{
+              table: ({ children }) => (
+                <div className="w-full overflow-x-auto my-6">
+                  <table className="w-full">{children}</table>
+                </div>
+              ),
+              pre: ({ children }) => (
+                <div className="w-full overflow-x-auto my-4">
+                  <pre>{children}</pre>
+                </div>
+              ),
+            }}
+          >
             {article.content}
           </ReactMarkdown>
         </div>
@@ -285,7 +298,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({
         </div>
 
         {/* Next / Previous Article Navigation */}
-        <div className="pt-8 border-t border-white/10 flex items-center justify-between">
+        <div className="pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={onBackToInsights}
             className="text-sm text-slate-400 hover:text-white font-medium flex items-center gap-2 transition-colors cursor-pointer"

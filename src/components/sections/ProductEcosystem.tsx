@@ -131,7 +131,7 @@ export const ProductEcosystem: React.FC<ProductEcosystemProps> = ({
         {/* Active Product Detailed Architecture Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT: Product Profile & Core Metrics (5 cols) */}
-          <div className="lg:col-span-5 bg-slate-900/80 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md">
+          <div className="lg:col-span-5 min-w-0 bg-slate-900/80 border border-white/10 rounded-2xl p-5 sm:p-8 backdrop-blur-md">
             <div className="flex items-center gap-3 mb-4">
               <div 
                 className="w-10 h-10 rounded-xl flex items-center justify-center bg-black/40 border border-white/10"
@@ -139,7 +139,7 @@ export const ProductEcosystem: React.FC<ProductEcosystemProps> = ({
               >
                 {iconMap[selectedNode.id]}
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-mono uppercase text-slate-400 block">{selectedNode.category}</span>
                 <h3 className="text-xl font-bold text-white">{selectedNode.name}</h3>
               </div>
@@ -149,7 +149,7 @@ export const ProductEcosystem: React.FC<ProductEcosystemProps> = ({
             <p className="text-sm text-slate-300 leading-relaxed mb-6">{selectedNode.description}</p>
 
             {/* Sub-system Metrics */}
-            <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-black/40 border border-white/5 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-black/40 border border-white/5 mb-6">
               {selectedNode.metrics.map(m => (
                 <div key={m.label}>
                   <div className="text-[10px] font-mono uppercase text-slate-400">{m.label}</div>
@@ -200,7 +200,7 @@ export const ProductEcosystem: React.FC<ProductEcosystemProps> = ({
           </div>
 
           {/* RIGHT: Operational Sub-Modules Pipeline (7 cols) */}
-          <div className="lg:col-span-7 space-y-3">
+          <div className="lg:col-span-7 min-w-0 space-y-3">
             <div className="flex items-center justify-between pb-2 mb-2 text-xs font-mono text-slate-400 uppercase">
               <span>Internal Sub-Systems ({currentModules.length})</span>
               <span>Ground Truth Performance</span>

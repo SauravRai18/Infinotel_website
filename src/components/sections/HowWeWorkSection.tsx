@@ -99,7 +99,7 @@ export const HowWeWorkSection: React.FC = () => {
   const displayedFaqs = activeFaqTab === 'solutions' ? SOLUTIONS_LOCAL_FAQS : processFaqs;
 
   return (
-    <section id="how-we-work" className="py-24 bg-[#0B1535]/40 border-t border-white/[0.08] relative">
+    <section id="how-we-work" className="py-24 bg-[#0B1535]/40 border-t border-white/[0.08] relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}

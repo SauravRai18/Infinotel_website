@@ -96,7 +96,7 @@ export const SolutionPage: React.FC<SolutionPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#070C1E] text-slate-100 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#070C1E] text-slate-100 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         
         {/* Navigation Breadcrumb */}
@@ -183,12 +183,12 @@ export const SolutionPage: React.FC<SolutionPageProps> = ({
 
         {/* Demo Video / Interactive Simulator Card Placeholder */}
         <div className="mb-20 rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#0A1128] shadow-2xl shadow-black/80">
-          <div className="p-4 bg-slate-900/80 border-b border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-red-500/80" />
-              <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-              <span className="w-3 h-3 rounded-full bg-green-500/80" />
-              <span className="text-xs font-mono text-slate-400 ml-2">
+          <div className="p-4 bg-slate-900/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-3 h-3 rounded-full bg-red-500/80 shrink-0" />
+              <span className="w-3 h-3 rounded-full bg-yellow-500/80 shrink-0" />
+              <span className="w-3 h-3 rounded-full bg-green-500/80 shrink-0" />
+              <span className="text-xs font-mono text-slate-400 ml-2 truncate">
                 demo_simulator://{solution.slug}.infinotel.local
               </span>
             </div>
